@@ -14,7 +14,7 @@
   <a href="http://qiita.com/aya_do9ll">
     <img height="20" src="https://qiita-badge.apiapi.app/s/aya_do9ll/posts.svg" />
   </a>
-  <//qiita.com/aya_do9ll">
+  <a href="https://qiita.com/aya_do9ll">
     <img height="20" src="https://qiita-badge.apiapi.app/s/aya_do9ll/contributions.svg" />
   </a>
 </p>
