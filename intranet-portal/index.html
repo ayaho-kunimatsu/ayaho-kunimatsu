@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社内ポータル | サンプル株式会社</title>
+<style>
+  :root{
+    --brand:#0f6cbd; --brand-dark:#0c3b5e; --brand-light:#ebf3fc;
+    --accent:#e3008c; --ok:#107c10; --warn:#c19c00; --danger:#c50f1f;
+    --bg:#f5f5f5; --card:#fff; --text:#242424; --sub:#616161; --line:#e0e0e0;
+    --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.06);
+  }
+  [data-theme="dark"]{
+    --bg:#1b1b1b; --card:#262626; --text:#f0f0f0; --sub:#adadad; --line:#3a3a3a; --brand-light:#1f3247;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+  /* ---- Suite bar ---- */
+  .suite{background:var(--brand-dark);color:#fff;height:48px;display:flex;align-items:center;gap:16px;padding:0 16px;font-size:14px}
+  .waffle{width:32px;height:32px;display:grid;grid-template-columns:repeat(3,4px);gap:4px;place-content:center;border-radius:4px}
+  .waffle span{width:4px;height:4px;background:#fff;border-radius:1px}
+  .suite .app{font-weight:600}
+  .suite .sp{flex:1}
+  .suite .icon-btn{background:none;border:0;color:#fff;width:36px;height:36px;border-radius:50%}
+  .suite .icon-btn:hover{background:rgba(255,255,255,.15)}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+
+  /* ---- Hub nav ---- */
+  .hub{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .hub .wrap{display:flex;align-items:center;gap:8px;height:52px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;margin-right:16px;white-space:nowrap}
+  .logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-size:15px}
+  .nav{display:flex;gap:2px;flex:1;overflow-x:auto}
+  .nav > li{list-style:none;position:static}
+  .nav > li > a{display:block;padding:14px 12px;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}
+  .nav > li > a:hover,.nav > li.active > a{border-bottom-color:var(--brand);color:var(--brand)}
+  .mega{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.15);padding:24px 0;border-top:1px solid var(--line)}
+  .nav > li:hover .mega,.nav > li:focus-within .mega{display:block}
+  .mega .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;height:auto;align-items:start}
+  .mega h4{margin:0 0 8px;font-size:13px;color:var(--sub);text-transform:uppercase;letter-spacing:.05em}
+  .mega a{display:block;padding:4px 0;font-size:14px}
+  .mega a:hover{color:var(--brand);text-decoration:underline}
+  .theme-toggle{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:20px;padding:4px 12px;font-size:13px}
+
+  /* ---- Alert ---- */
+  .alert{background:#fff4ce;color:#5c4a00;border-bottom:1px solid #f0d77d;font-size:14px}
+  .alert .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+  .alert b{background:var(--warn);color:#fff;border-radius:4px;padding:1px 8px;font-size:12px}
+  .alert .x{margin-left:auto;background:none;border:0;font-size:18px;color:inherit}
+
+  /* ---- Hero ---- */
+  .hero{background:linear-gradient(120deg,var(--brand-dark) 0%,var(--brand) 60%,#5b5fc7 100%);color:#fff;padding:40px 0 72px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .hero h1{margin:0 0 4px;font-size:30px}
+  .hero p{margin:0 0 20px;opacity:.9}
+  .search{display:flex;background:#fff;border-radius:28px;max-width:720px;box-shadow:0 4px 16px rgba(0,0,0,.2);position:relative;z-index:2}
+  .search input{flex:1;border:0;background:none;padding:14px 22px;font-size:16px;outline:none;color:#242424;border-radius:28px}
+  .search button{border:0;background:var(--brand);color:#fff;border-radius:24px;margin:5px;padding:0 22px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13px;position:relative;z-index:2}
+  .chips span{opacity:.8}
+  .chips a{background:rgba(255,255,255,.18);border-radius:14px;padding:3px 12px}
+  .chips a:hover{background:rgba(255,255,255,.3)}
+  .results{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--card);color:var(--text);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:8px;display:none;max-height:360px;overflow:auto}
+  .results.show{display:block}
+  .results a{display:flex;gap:10px;padding:8px 12px;border-radius:8px;font-size:14px}
+  .results a:hover{background:var(--brand-light)}
+  .results small{color:var(--sub);margin-left:auto}
+
+  /* ---- Layout ---- */
+  main{margin-top:-48px;position:relative;z-index:3}
+  .grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .card h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+  .card h2 .more{margin-left:auto;font-size:13px;font-weight:400;color:var(--brand)}
+
+  /* ---- Quick links ---- */
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .ql{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 6px;border-radius:10px;text-align:center;font-size:13px;transition:.15s}
+  .ql:hover{background:var(--brand-light);transform:translateY(-2px)}
+  .ql .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:24px}
+
+  /* ---- Dashboard cards (Viva Connections style) ---- */
+  .dash{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dc{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+  .dc .k{color:var(--sub)}
+  .dc .v{font-size:24px;font-weight:700;line-height:1.2}
+  .dc .v small{font-size:13px;font-weight:400;color:var(--sub)}
+  .dc.wide{grid-column:span 2}
+  .bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--ok)}
+  .sched{display:flex;gap:10px;padding:4px 0}
+  .sched time{color:var(--brand);font-weight:600;width:44px}
+
+  /* ---- News ---- */
+  .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:16px;padding:3px 14px;font-size:13px}
+  .tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .news{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+  .feat .img{height:220px;border-radius:10px;display:flex;align-items:flex-end;padding:16px;color:#fff;font-size:20px;font-weight:700;background-size:cover}
+  .feat p{color:var(--sub);font-size:14px;margin:8px 0 0}
+  .nlist{display:flex;flex-direction:column;gap:4px}
+  .ni{display:flex;gap:12px;padding:8px;border-radius:8px}
+  .ni:hover{background:var(--brand-light)}
+  .ni .th{width:72px;height:56px;border-radius:6px;flex-shrink:0}
+  .ni .t{font-size:14px;font-weight:600;line-height:1.4}
+  .meta{font-size:12px;color:var(--sub);margin-top:2px}
+  .tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;background:var(--brand-light);color:var(--brand);margin-right:6px}
+
+  /* ---- Events ---- */
+  .ev{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .ev:last-child{border:0}
+  .date{width:48px;text-align:center;border-radius:8px;background:var(--brand-light);color:var(--brand);padding:4px 0;flex-shrink:0}
+  .date b{display:block;font-size:20px;line-height:1.1}
+  .date small{font-size:11px}
+  .ev .t{font-size:14px;font-weight:600}
+
+  /* ---- I want to ---- */
+  .iwant{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .iw{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;display:flex;align-items:center;gap:10px}
+  .iw:hover{border-color:var(--brand);color:var(--brand)}
+  .iw::after{content:"›";margin-left:auto;font-size:18px;color:var(--sub)}
+
+  /* ---- People ---- */
+  .people{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .pp{text-align:center;font-size:13px}
+  .pp .avatar{width:56px;height:56px;font-size:18px;margin:0 auto 6px}
+  .pp .r{color:var(--sub);font-size:12px}
+
+  /* ---- Depts ---- */
+  .depts{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+  .dp{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;border-top:4px solid var(--c)}
+  .dp:hover{transform:translateY(-2px);transition:.15s}
+  .dp b{display:block;margin-bottom:2px}
+  .dp small{color:var(--sub);font-size:12px}
+
+  /* ---- FAQ ---- */
+  details{border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 0;color:var(--sub)}
+  .help{display:flex;gap:10px;margin-top:14px}
+  .btn{background:var(--brand);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:14px;font-weight:600}
+  .btn.ghost{background:none;border:1px solid var(--line);color:var(--text)}
+
+  footer{background:var(--card);border-top:1px solid var(--line);margin-top:24px;padding:24px 0;font-size:13px;color:var(--sub)}
+  footer .wrap{display:flex;gap:24px;flex-wrap:wrap}
+  footer .sp{flex:1}
+
+  @media (max-width:1000px){
+    .grid,.news{grid-template-columns:1fr}
+    .quick{grid-template-columns:repeat(4,1fr)}
+    .depts{grid-template-columns:repeat(3,1fr)}
+    .mega .wrap{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 14px}
+    .iwant,.people{grid-template-columns:1fr 1fr}
+    .depts{grid-template-columns:1fr 1fr}
+    .hero h1{font-size:22px}
+    .logo span.name{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Microsoft 365 スイートバー風 -->
+<div class="suite">
+  <div class="waffle" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <span class="app">SharePoint</span>
+  <span class="sp"></span>
+  <button class="icon-btn" title="通知">🔔</button>
+  <button class="icon-btn" title="設定">⚙️</button>
+  <div class="avatar" title="山田 花子">山田</div>
+</div>
+
+<!-- ハブナビゲーション（メガメニュー） -->
+<header class="hub">
+  <div class="wrap">
+    <a class="logo" href="#"><span class="logo-mark">S</span><span class="name">サンプル社 ポータル</span></a>
+    <ul class="nav" style="margin:0;padding:0">
+      <li class="active"><a href="#">ホーム</a></li>
+      <li><a href="#">部署・チーム ▾</a>
+        <div class="mega"><div class="wrap">
+          <div><h4>コーポレート</h4><a href="#">人事部</a><a href="#">総務部</a><a href="#">経理・財務部</a><a href="#">法務・コンプライアンス</a></div>
+          <div><h4>ビジネス</h4><a href="#">営業本部</a><a href="#">マーケティング部</a><a href="#">カスタマーサクセス</a></div>
+          <div><h4>テクノロジー</h4><a href="#">情報システム部</a><a href="#">開発本部</a><a href="#">セキュリティ室</a></div>
+          <div><h4>拠点</h4><a href="#">東京本社</a><a href="#">大阪支社</a><a href="#">福岡オフィス</a></div>
+        </div></div>
+      </li>
+      <li><a href="#">制度・規程 ▾</a>
+        <div class="mega"><div class="wrap">
+          <div><h4>働き方</h4><a href="#">勤務・休暇制度</a><a href="#">リモートワーク規程</a><a href="#">副業規程</a></div>
+          <div><h4>お金</h4><a href="#">経費精算ルール</a><a href="#">出張旅費規程</a><a href="#">給与・賞与</a></div>
+          <div><h4>福利厚生</h4><a href="#">健康診断</a><a href="#">福利厚生サービス</a><a href="#">育児・介護支援</a></div>
+          <div><h4>IT</h4><a href="#">情報セキュリティポリシー</a><a href="#">PC・端末利用ルール</a><a href="#">生成AI利用ガイドライン</a></div>
+        </div></div>
+      </li>
+      <li><a href="#">ニュース</a></li>
+      <li><a href="#">イベント</a></li>
+      <li><a href="#">社員名簿</a></li>
+      <li><a href="#">ヘルプ</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeBtn">🌙 ダーク</button>
+  </div>
+</header>
+
+<!-- 全社アラート -->
+<div class="alert" id="alert">
+  <div class="wrap">
+    <b>重要</b>
+    <span>12/10(水) 22:00〜24:00 社内システムの定期メンテナンスを実施します。勤怠・経費システムが利用できません。</span>
+    <button class="x" onclick="document.getElementById('alert').remove()" aria-label="閉じる">×</button>
+  </div>
+</div>
+
+<!-- ヒーロー + 検索 -->
+<section class="hero">
+  <div class="wrap">
+    <h1 id="greet">おはようございます、山田さん</h1>
+    <p id="today"></p>
+    <div class="search">
+      <input id="q" placeholder="規程、申請書、人、ツールを検索…（例：経費、有給、VPN）" autocomplete="off">
+      <button>検索</button>
+      <div class="results" id="results"></div>
+    </div>
+    <div class="chips">
+      <span>よく検索されています：</span>
+      <a href="#" data-q="年末調整">年末調整</a>
+      <a href="#" data-q="経費">経費精算</a>
+      <a href="#" data-q="有給">有給休暇</a>
+      <a href="#" data-q="VPN">VPN</a>
+      <a href="#" data-q="会議室">会議室</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- クイックリンク + マイダッシュボード -->
+  <div class="grid">
+    <section class="card">
+      <h2>🚀 よく使うツール <a class="more" href="#">編集</a></h2>
+      <div class="quick" id="quick"></div>
+    </section>
+    <section class="card">
+      <h2>📊 マイダッシュボード</h2>
+      <div class="dash">
+        <div class="dc"><div class="k">有給残日数</div><div class="v">12.5 <small>/ 20日</small></div><div class="bar"><i style="width:62%"></i></div></div>
+        <div class="dc"><div class="k">承認待ち</div><div class="v" style="color:var(--danger)">3 <small>件</small></div><a class="meta" href="#" style="color:var(--brand)">ワークフローを開く →</a></div>
+        <div class="dc wide"><div class="k" style="margin-bottom:4px">今日の予定</div>
+          <div class="sched"><time>10:00</time>週次定例（Teams）</div>
+          <div class="sched"><time>13:30</time>新サービス企画レビュー</div>
+          <div class="sched"><time>16:00</time>1on1：佐藤さん</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ニュース + イベント -->
+  <div class="grid">
+    <section class="card">
+      <h2>📰 社内ニュース <a class="more" href="#">すべて見る</a></h2>
+      <div class="tabs" id="tabs"></div>
+      <div class="news">
+        <a class="feat" href="#" id="feat"></a>
+        <div class="nlist" id="nlist"></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>📅 イベント <a class="more" href="#">カレンダー</a></h2>
+      <div id="events"></div>
+    </section>
+  </div>
+
+  <!-- 〜したい（タスク起点ナビ） + 新メンバー -->
+  <div class="grid">
+    <section class="card">
+      <h2>🧭 こんなときは？</h2>
+      <div class="iwant">
+        <a class="iw" href="#">🏖️ 休みを取りたい</a>
+        <a class="iw" href="#">🧾 経費を精算したい</a>
+        <a class="iw" href="#">💻 PCが壊れた</a>
+        <a class="iw" href="#">🏠 住所が変わった</a>
+        <a class="iw" href="#">👶 産休・育休を取りたい</a>
+        <a class="iw" href="#">✈️ 出張に行きたい</a>
+        <a class="iw" href="#">🔑 パスワードを忘れた</a>
+        <a class="iw" href="#">📝 名刺を作りたい</a>
+        <a class="iw" href="#">🆕 新しい人が入社する</a>
+      </div>
+    </section>
+    <section class="card">
+      <h2>👋 新しい仲間 <a class="more" href="#">名簿</a></h2>
+      <div class="people">
+        <div class="pp"><div class="avatar" style="background:#0f6cbd">鈴木</div>鈴木 一郎<div class="r">開発本部</div></div>
+        <div class="pp"><div class="avatar" style="background:#107c10">高橋</div>高橋 美咲<div class="r">営業本部</div></div>
+        <div class="pp"><div class="avatar" style="background:#8764b8">伊藤</div>伊藤 翔<div class="r">情報システム</div></div>
+        <div class="pp"><div class="avatar" style="background:#ca5010">渡辺</div>渡辺 結衣<div class="r">人事部</div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 部署ハブ -->
+  <h2 style="font-size:17px;margin:8px 0 12px">🏢 部署サイト</h2>
+  <div class="depts">
+    <a class="dp" href="#" style="--c:#e3008c"><b>人事部</b><small>制度・採用・研修</small></a>
+    <a class="dp" href="#" style="--c:#0f6cbd"><b>情報システム</b><small>IT・アカウント</small></a>
+    <a class="dp" href="#" style="--c:#107c10"><b>経理・財務</b><small>経費・請求</small></a>
+    <a class="dp" href="#" style="--c:#ca5010"><b>総務部</b><small>施設・備品</small></a>
+    <a class="dp" href="#" style="--c:#8764b8"><b>営業本部</b><small>資料・実績</small></a>
+    <a class="dp" href="#" style="--c:#038387"><b>法務</b><small>契約・コンプラ</small></a>
+  </div>
+
+  <!-- FAQ -->
+  <div class="grid">
+    <section class="card">
+      <h2>❓ よくある質問</h2>
+      <details><summary>VPNに接続できません</summary><p>Authenticatorアプリの承認が届いているか確認してください。解決しない場合は情報システム部へお問い合わせください。</p></details>
+      <details><summary>経費精算の締め日はいつですか？</summary><p>毎月25日締め、翌月10日払いです。領収書は電子保存（スキャン）で提出してください。</p></details>
+      <details><summary>有給休暇は半日単位で取れますか？</summary><p>はい。午前休・午後休の取得が可能です。勤怠システムから申請してください。</p></details>
+      <details><summary>来客用の会議室を予約したい</summary><p>Outlookの予定表から「会議室」を追加して予約できます。応接室は総務部の承認が必要です。</p></details>
+    </section>
+    <section class="card">
+      <h2>🙋 お困りですか？</h2>
+      <p style="font-size:14px;color:var(--sub);margin:0">見つからない情報は、ヘルプデスクまたは社内AIアシスタントに質問してください。</p>
+      <div class="help">
+        <button class="btn">💬 AIに質問</button>
+        <button class="btn ghost">🎫 問い合わせ</button>
+      </div>
+      <div class="dc" style="margin-top:14px">
+        <div class="k">ヘルプデスク</div>
+        <div>内線 1234 ／ 平日 9:00–18:00</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© サンプル株式会社</span>
+    <span class="sp"></span>
+    <a href="#">サイトマップ</a><a href="#">プライバシー</a><a href="#">内部通報窓口</a><a href="#">ポータルへのフィードバック</a>
+  </div>
+</footer>
+
+<script>
+// ---- データ ----
+const tools = [
+  ["⏰","勤怠","#ebf3fc"],["🧾","経費精算","#f1faf1"],["📋","ワークフロー","#fdf3f4"],["🏢","会議室予約","#fff9f5"],
+  ["🎫","IT問い合わせ","#f5f3fb"],["📚","規程集","#eef9f9"],["👥","社員名簿","#fef6fb"],["🎓","eラーニング","#fffbe6"],
+];
+const news = [
+  {c:"全社",t:"2026年度 下期キックオフを開催しました",d:"12/1",g:"linear-gradient(135deg,#0f6cbd,#5b5fc7)",s:"社長メッセージと下期の重点テーマを紹介します。アーカイブ動画も公開中。"},
+  {c:"人事",t:"年末調整の提出期限は12/12(金)です",d:"11/28",g:"linear-gradient(135deg,#e3008c,#ca5010)"},
+  {c:"IT",t:"生成AI利用ガイドラインを改訂しました",d:"11/27",g:"linear-gradient(135deg,#038387,#107c10)"},
+  {c:"拠点",t:"大阪支社がリニューアルオープン",d:"11/25",g:"linear-gradient(135deg,#ca5010,#c19c00)"},
+  {c:"全社",t:"社内表彰「MVP 2026」ノミネート受付開始",d:"11/20",g:"linear-gradient(135deg,#8764b8,#e3008c)"},
+  {c:"IT",t:"Windows更新プログラムの適用のお願い",d:"11/18",g:"linear-gradient(135deg,#0c3b5e,#0f6cbd)"},
+];
+const events = [
+  ["12","5","忘年会（東京本社）","18:30〜 / 8F カフェテリア"],
+  ["12","9","新任マネージャー研修","13:00〜17:00 / オンライン"],
+  ["12","15","社長との座談会","12:00〜13:00 / Teams"],
+  ["12","26","仕事納め","全社"],
+];
+const searchIndex = [
+  ...tools.map(t=>[t[0],t[1],"ツール"]),
+  ["📄","経費精算ルール","規程"],["📄","出張旅費規程","規程"],["📄","勤務・休暇制度（有給休暇）","規程"],
+  ["📄","年末調整の手続き","人事"],["🔐","VPN接続マニュアル","IT"],["🏢","会議室一覧・予約方法","総務"],
+  ["📄","生成AI利用ガイドライン","IT"],["👤","佐藤 健（情報システム部）","人"],["👤","山本 さくら（人事部）","人"],
+];
+
+// ---- 描画 ----
+const $ = s=>document.querySelector(s);
+$("#quick").innerHTML = tools.map(([i,n,b])=>`<a class="ql" href="#"><span class="ic" style="background:${b}">${i}</span>${n}</a>`).join("");
+
+const cats = ["すべて",...new Set(news.map(n=>n.c))];
+let cur = "すべて";
+function renderNews(){
+  const list = news.filter(n=>cur==="すべて"||n.c===cur);
+  const [f,...rest] = list;
+  $("#tabs").innerHTML = cats.map(c=>`<button class="tab ${c===cur?"on":""}" data-c="${c}">${c}</button>`).join("");
+  $("#feat").innerHTML = f ? `<div class="img" style="background:${f.g}">${f.t}</div><p><span class="tag">${f.c}</span>${f.d}　${f.s||"詳細はこちらからご確認ください。"}</p>` : "";
+  $("#nlist").innerHTML = rest.map(n=>`<a class="ni" href="#"><div class="th" style="background:${n.g}"></div><div><div class="t">${n.t}</div><div class="meta"><span class="tag">${n.c}</span>${n.d}</div></div></a>`).join("") || `<div class="meta">他の記事はありません</div>`;
+}
+$("#tabs").addEventListener("click",e=>{if(e.target.dataset.c){cur=e.target.dataset.c;renderNews();}});
+renderNews();
+
+$("#events").innerHTML = events.map(([m,d,t,s])=>`<div class="ev"><div class="date"><small>${m}月</small><b>${d}</b></div><div><div class="t">${t}</div><div class="meta">${s}</div></div></div>`).join("");
+
+// 挨拶・日付
+const h = new Date().getHours();
+$("#greet").textContent = (h<11?"おはようございます":h<18?"こんにちは":"お疲れさまです")+"、山田さん";
+$("#today").textContent = new Date().toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"long"})+"｜今日も良い一日を。";
+
+// 検索サジェスト
+const q=$("#q"), r=$("#results");
+function doSearch(v){
+  v=v.trim().toLowerCase();
+  if(!v){r.classList.remove("show");return;}
+  const hits=searchIndex.filter(x=>x[1].toLowerCase().includes(v)||x[2].toLowerCase().includes(v));
+  r.innerHTML = hits.length ? hits.map(([i,n,c])=>`<a href="#">${i} ${n}<small>${c}</small></a>`).join("") : `<div class="meta" style="padding:8px 12px">「${v.replace(/</g,"&lt;")}」に一致する項目はありません。ヘルプデスクに問い合わせてください。</div>`;
+  r.classList.add("show");
+}
+q.addEventListener("input",()=>doSearch(q.value));
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))r.classList.remove("show");});
+document.querySelectorAll("[data-q]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();q.value=a.dataset.q;doSearch(q.value);q.focus();}));
+
+// ダークモード
+$("#themeBtn").addEventListener("click",()=>{
+  const d=document.documentElement.dataset.theme==="dark";
+  document.documentElement.dataset.theme=d?"":"dark";
+  $("#themeBtn").textContent=d?"🌙 ダーク":"☀️ ライト";
+});
+</script>
+</body>
+</html>
