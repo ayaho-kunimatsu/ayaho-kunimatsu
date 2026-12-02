@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カスタマーサポート部 | サンプル銀行 行内ポータル</title>
+<style>
+  :root{
+    --navy:#0b2545; --navy2:#13315c; --navy-l:#eef2f7;
+    --teal:#1f5f6b; --teal-l:#e9f2f3;
+    --gold:#9a7b2f; --gold-l:#f7f2e6;
+    --red:#a4262c; --red-l:#fbeeee; --green:#2e6b30; --green-l:#edf5ed; --amber:#8a6100; --amber-l:#fcf5e3;
+    --bg:#f4f5f7; --card:#fff; --text:#1f2328; --sub:#5a6270; --line:#d8dce3; --line2:#e9ecf1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.65}
+  a{color:inherit;text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,select,input{font:inherit}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+  svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+  .classif{background:var(--red);color:#fff;text-align:center;font-size:12px;letter-spacing:.1em;padding:3px 8px}
+
+  /* ハブナビ（全社共通） */
+  .hubbar{background:var(--navy);color:#dfe6ee;font-size:13px}
+  .hubbar .wrap{display:flex;align-items:center;gap:4px;min-height:40px;overflow-x:auto}
+  .hubbar .home{display:flex;align-items:center;gap:8px;font-weight:600;color:#fff;margin-right:12px;white-space:nowrap}
+  .hubbar .home span.m{width:22px;height:22px;border:1.5px solid #fff;display:grid;place-items:center;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:12px}
+  .hubbar a.l{padding:10px 12px;white-space:nowrap}
+  .hubbar a.l.on{box-shadow:inset 0 -3px 0 var(--gold);color:#fff}
+  .hubbar .sp{flex:1}
+  .hubbar .me{white-space:nowrap;font-size:12px}
+
+  /* 部門サイトヘッダー */
+  header{background:var(--card);border-bottom:1px solid var(--line)}
+  .hd{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:10px;flex-wrap:wrap}
+  .site-ic{width:48px;height:48px;background:var(--teal);color:#fff;display:grid;place-items:center}
+  .site-ic svg{width:26px;height:26px}
+  .crumb{font-size:12px;color:var(--sub)}
+  .crumb a{color:var(--navy2)}
+  .hd h1{margin:0;font-size:22px;color:var(--navy);letter-spacing:.04em;line-height:1.3}
+  .hd .desc{font-size:12px;color:var(--sub)}
+  .hd .act{margin-left:auto;display:flex;gap:8px}
+  .btn{border:1px solid var(--navy);background:var(--navy);color:#fff;padding:6px 14px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .btn.ghost{background:#fff;color:var(--navy)}
+  .btn:hover{text-decoration:none;opacity:.9}
+  nav.local ul{display:flex;margin:0;padding:0;list-style:none;overflow-x:auto}
+  nav.local a{display:block;padding:9px 14px;white-space:nowrap;color:var(--text);border-bottom:3px solid transparent}
+  nav.local a:hover{text-decoration:none;color:var(--teal)}
+  nav.local a.on{border-bottom-color:var(--teal);color:var(--teal);font-weight:600}
+
+  /* 申し送り帯 */
+  .notice{background:var(--amber-l);border-bottom:1px solid #ead9a8;font-size:13px}
+  .notice .wrap{display:flex;gap:12px;align-items:center;padding-top:8px;padding-bottom:8px}
+  .notice b{background:var(--amber);color:#fff;padding:0 8px;font-size:12px;white-space:nowrap}
+
+  main{padding:18px 0 0}
+  .sec-title{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}
+  .sec-title h2{margin:0;font-size:16px;color:var(--navy)}
+  .sec-title span{font-size:12px;color:var(--sub)}
+
+  /* KPI */
+  .kpi{display:grid;grid-template-columns:repeat(6,1fr);background:#fff;border:1px solid var(--line);margin-bottom:16px}
+  .k{padding:12px 14px;border-right:1px solid var(--line)}
+  .k:last-child{border-right:0}
+  .k .l{font-size:12px;color:var(--sub)}
+  .k .v{font-size:24px;font-weight:700;color:var(--navy);line-height:1.3;font-variant-numeric:tabular-nums}
+  .k .v small{font-size:12px;font-weight:400;color:var(--sub);margin-left:2px}
+  .k .t{font-size:11px;color:var(--sub)}
+  .k .t .ok{color:var(--green);font-weight:600}
+  .k .t .ng{color:var(--red);font-weight:600}
+  .spark{display:flex;align-items:flex-end;gap:2px;height:22px;margin-top:4px}
+  .spark i{flex:1;background:#c9d6e3}
+  .spark i.now{background:var(--teal)}
+
+  .row{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+  .row.three{grid-template-columns:1fr 1fr 1fr}
+  .panel{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--navy)}
+  .panel.teal{border-top-color:var(--teal)}
+  .panel.red{border-top-color:var(--red)}
+  .panel.gold{border-top-color:var(--gold)}
+  .ph{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+  .ph h2{margin:0;font-size:15px;color:var(--navy);display:flex;align-items:center;gap:8px}
+  .ph .more{margin-left:auto;font-size:12px;color:var(--navy2)}
+  .pb{padding:14px 16px}
+
+  /* ナレッジ検索 */
+  .ksearch{display:flex;border:1px solid var(--line)}
+  .ksearch input{flex:1;width:0;border:0;padding:10px 12px;outline:none}
+  .ksearch button{border:0;background:var(--teal);color:#fff;padding:0 18px}
+  .cats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .cats button{border:1px solid var(--line);background:#fff;padding:2px 12px;font-size:12px;cursor:pointer}
+  .cats button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .faq{margin:0;padding:0}
+  .faq li{list-style:none;border-bottom:1px solid var(--line2);padding:8px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+  .faq .q{font-weight:600}
+  .faq .q::before{content:"Q";color:var(--teal);font-weight:700;margin-right:8px}
+  .faq .m{font-size:12px;color:var(--sub);grid-column:1}
+  .faq .cat{font-size:11px;border:1px solid var(--line);color:var(--sub);padding:0 6px;align-self:start;white-space:nowrap}
+  .faq .upd{color:var(--red);font-size:11px;font-weight:700;margin-left:6px}
+  .empty{color:var(--sub);padding:10px 0}
+
+  /* エスカレーション */
+  .flow{display:flex;flex-direction:column;gap:0}
+  .step{display:grid;grid-template-columns:28px 1fr;gap:10px;position:relative;padding-bottom:12px}
+  .step:not(:last-child)::after{content:"";position:absolute;left:13px;top:28px;bottom:0;border-left:2px solid var(--line)}
+  .step .n{width:28px;height:28px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+  .step b{display:block}
+  .step small{color:var(--sub);font-size:12px}
+  .urgent{background:var(--red-l);border:1px solid #e8c2c4;padding:10px 12px;font-size:13px;margin-top:4px}
+  .urgent b{color:var(--red)}
+
+  /* 影響情報テーブル */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{background:var(--navy-l);color:var(--navy);font-weight:600;text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+  .lv{display:inline-block;font-size:11px;padding:0 6px;border:1px solid;white-space:nowrap}
+  .lv.h{color:var(--red);border-color:var(--red);background:var(--red-l)}
+  .lv.m{color:var(--amber);border-color:var(--amber);background:var(--amber-l)}
+  .lv.l{color:var(--navy2);border-color:var(--navy2);background:var(--navy-l)}
+  td.nw{white-space:nowrap}
+
+  /* シフト */
+  .tabs{display:flex;margin-left:12px}
+  .tabs button{border:1px solid var(--line);background:#fff;padding:2px 10px;font-size:12px;cursor:pointer;margin-left:-1px}
+  .tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .shift{margin:0;padding:0}
+  .shift li{list-style:none;display:grid;grid-template-columns:70px 1fr auto;gap:8px;padding:7px 0;border-bottom:1px dotted var(--line);align-items:center}
+  .shift .tm{color:var(--navy);font-weight:600;font-variant-numeric:tabular-nums}
+  .shift .who{font-size:13px}
+  .shift .sv{font-size:11px;border:1px solid var(--teal);color:var(--teal);padding:0 6px}
+  .seat{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-top:10px}
+  .seat b{font-size:18px;color:var(--navy);margin-left:4px}
+
+  /* VOC */
+  .bars{margin:0;padding:0}
+  .bars li{list-style:none;display:grid;grid-template-columns:96px 1fr 40px;gap:8px;align-items:center;padding:4px 0;font-size:13px}
+  .bars .b{height:10px;background:var(--line2)}
+  .bars .b i{display:block;height:100%;background:var(--teal)}
+  .bars .c{text-align:right;font-variant-numeric:tabular-nums}
+  .kaizen{margin-top:12px;border-top:1px solid var(--line2);padding-top:10px;font-size:13px}
+  .kaizen b{color:var(--navy);display:block;margin-bottom:4px}
+
+  .links{margin:0;padding:0}
+  .links li{list-style:none;border-bottom:1px solid var(--line2)}
+  .links a{display:flex;align-items:center;gap:8px;padding:8px 0}
+  .links a::before{content:"";width:5px;height:5px;border-top:1.5px solid var(--gold);border-right:1.5px solid var(--gold);transform:rotate(45deg);margin-right:4px;flex-shrink:0}
+  .links small{margin-left:auto;color:var(--sub);font-size:11px;white-space:nowrap}
+
+  .news{margin:0;padding:0}
+  .news li{list-style:none;display:grid;grid-template-columns:84px 1fr;gap:10px;padding:8px 0;border-bottom:1px dotted var(--line)}
+  .news time{color:var(--sub);font-variant-numeric:tabular-nums}
+  .new{color:var(--red);font-size:11px;font-weight:700;margin-left:6px}
+
+  .sys{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+  .sys a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);font-size:13px}
+  .sys a:hover{background:var(--teal-l);text-decoration:none}
+  .sys svg{color:var(--teal)}
+
+  .tr{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line2);align-items:center}
+  .tag{font-size:11px;padding:0 6px;border:1px solid;white-space:nowrap}
+  .tag.req{color:var(--red);border-color:var(--red)}
+  .tag.ok{color:var(--green);border-color:var(--green)}
+  .tag.info{color:var(--navy2);border-color:var(--navy2)}
+
+  footer{background:var(--navy);color:#b9c4d2;font-size:12px;margin-top:24px}
+  footer .wrap{display:flex;gap:20px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+  footer .sp{flex:1}
+  footer a{color:#dfe6ee}
+
+  @media (max-width:1100px){ .kpi{grid-template-columns:repeat(3,1fr)} .k:nth-child(3){border-right:0} .k:nth-child(-n+3){border-bottom:1px solid var(--line)} }
+  @media (max-width:1000px){
+    .row,.row.three{grid-template-columns:1fr}
+    .hd .act{margin-left:0;width:100%}
+    .hubbar .me{display:none}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 12px}
+    .kpi{grid-template-columns:1fr 1fr}
+    .k{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)}
+    .k:nth-child(2n){border-right:0!important}
+    .hide-m{display:none}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/><path d="M19 20c0 1-2 2-5 2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-learn" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c3 0 5 2 5 5"/></symbol>
+</svg>
+
+<div class="classif">【情報管理区分：行内限り（部内）】顧客情報を含む資料は部外への転送・持ち出しを禁止します</div>
+
+<!-- ハブナビ：全社ポータルと共通 -->
+<div class="hubbar">
+  <div class="wrap">
+    <a class="home" href="index.html"><span class="m">S</span>行内ポータル</a>
+    <a class="l" href="index.html">ホーム</a>
+    <a class="l" href="#">規程・事務手続</a>
+    <a class="l on" href="#">本部各部</a>
+    <a class="l" href="#">営業店</a>
+    <a class="l" href="#">コンプライアンス</a>
+    <a class="l" href="#">研修・資格</a>
+    <a class="l" href="#">行員名簿</a>
+    <span class="sp"></span>
+    <span class="me">山田 花子 様（カスタマーサポート部 第一グループ）</span>
+  </div>
+</div>
+
+<!-- 部門サイトのヘッダー -->
+<header>
+  <div class="wrap hd">
+    <div class="site-ic"><svg class="i"><use href="#i-head"/></svg></div>
+    <div>
+      <div class="crumb"><a href="index.html">行内ポータル</a> ＞ 本部各部 ＞ カスタマーサポート部</div>
+      <h1>カスタマーサポート部</h1>
+      <div class="desc">コールセンター・お客さま相談窓口｜受付時間 平日 9:00〜20:00／土日祝 9:00〜17:00</div>
+    </div>
+    <div class="act">
+      <a class="btn" href="#"><svg class="i"><use href="#i-up"/></svg>エスカレーション報告</a>
+      <a class="btn ghost" href="#"><svg class="i"><use href="#i-chat"/></svg>SVに相談</a>
+    </div>
+  </div>
+  <nav class="local">
+    <div class="wrap">
+      <ul>
+        <li><a class="on" href="#">部内ホーム</a></li>
+        <li><a href="#">応対マニュアル</a></li>
+        <li><a href="#">FAQ・トークスクリプト</a></li>
+        <li><a href="#">エスカレーション</a></li>
+        <li><a href="#">苦情・要望（VOC）</a></li>
+        <li><a href="#">シフト・勤務</a></li>
+        <li><a href="#">品質・研修</a></li>
+        <li><a href="#">部内資料</a></li>
+        <li><a href="#">メンバー</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<div class="notice">
+  <div class="wrap">
+    <b>本日の申し送り</b>
+    <span>12/6(日)のIB計画停止の告知メールを本日配信。<strong>ログイン不可に関する入電の増加</strong>が見込まれます。案内はトークスクリプト「IB-07」を使用してください。（SV 佐藤）</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- KPI -->
+  <div class="sec-title"><h2>本日の応対状況</h2><span id="asof"></span></div>
+  <div class="kpi">
+    <div class="k"><div class="l">入電数</div><div class="v">1,284<small>件</small></div><div class="t">前週同曜日 1,102件</div>
+      <div class="spark"><i style="height:30%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:60%"></i><i class="now" style="height:75%"></i></div></div>
+    <div class="k"><div class="l">応答率</div><div class="v">91.2<small>%</small></div><div class="t">目標 90% <span class="ok">達成</span></div></div>
+    <div class="k"><div class="l">平均待ち時間</div><div class="v">48<small>秒</small></div><div class="t">目標 60秒以内 <span class="ok">達成</span></div></div>
+    <div class="k"><div class="l">放棄呼率</div><div class="v">6.1<small>%</small></div><div class="t">目標 5%以下 <span class="ng">未達</span></div></div>
+    <div class="k"><div class="l">苦情受付</div><div class="v">7<small>件</small></div><div class="t">うち未完了 2件</div></div>
+    <div class="k"><div class="l">待ち呼（現在）</div><div class="v" style="color:var(--red)">12<small>件</small></div><div class="t">最長待ち 3分12秒</div></div>
+  </div>
+
+  <!-- ナレッジ + エスカレーション -->
+  <div class="row">
+    <section class="panel teal">
+      <div class="ph"><h2><svg class="i"><use href="#i-search"/></svg>応対ナレッジ検索（FAQ・トークスクリプト）</h2><a class="more" href="#">ナレッジ一覧へ</a></div>
+      <div class="pb">
+        <div class="ksearch">
+          <input id="kq" placeholder="キーワードで検索（例：暗証番号、相続、ログイン、カード紛失）" autocomplete="off">
+          <button>検索</button>
+        </div>
+        <div class="cats" id="cats"></div>
+        <ul class="faq" id="faq"></ul>
+      </div>
+    </section>
+
+    <section class="panel red">
+      <div class="ph"><h2><svg class="i"><use href="#i-up"/></svg>エスカレーション基準</h2><a class="more" href="#">詳細フロー</a></div>
+      <div class="pb">
+        <div class="flow">
+          <div class="step"><span class="n">1</span><div><b>オペレーター</b><small>一次応対。FAQ・スクリプトで解決できない場合は保留せずSVへ</small></div></div>
+          <div class="step"><span class="n">2</span><div><b>SV（スーパーバイザー）</b><small>折り返し判断・二次応対。苦情は応対記録を当日中に登録</small></div></div>
+          <div class="step"><span class="n">3</span><div><b>グループ長／部長</b><small>申出が継続・拡大する場合、金銭的補償の要求がある場合</small></div></div>
+          <div class="step"><span class="n">4</span><div><b>お客さま相談室・コンプライアンス統括部</b><small>法令違反の疑い、金融ADR・当局への申出の示唆がある場合</small></div></div>
+        </div>
+        <div class="urgent">
+          <b>即時対応（SV経由で直ちに）</b><br>
+          特殊詐欺・不正送金の被害申出／カード・通帳の盗難／口座凍結の依頼<br>
+          → 不正対策ホットライン 内線 6110（24時間）
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 入電影響情報 + シフト -->
+  <div class="row">
+    <section class="panel">
+      <div class="ph"><h2><svg class="i"><use href="#i-alert"/></svg>入電に影響する予定・情報</h2><a class="more" href="#">一覧へ</a></div>
+      <div class="pb" style="padding-top:6px">
+        <table>
+          <thead><tr><th>影響</th><th>期間</th><th>内容</th><th class="hide-m">案内資料</th></tr></thead>
+          <tbody>
+            <tr><td><span class="lv h">大</span></td><td class="nw">12/6 0:00〜6:00</td><td>インターネットバンキング計画停止（ログイン・振込不可）</td><td class="hide-m nw"><a href="#" style="color:var(--navy2)">スクリプト IB-07</a></td></tr>
+            <tr><td><span class="lv h">大</span></td><td class="nw">12/10〜</td><td>年末の振込集中・ATM混雑に関する問い合わせ</td><td class="hide-m nw"><a href="#" style="color:var(--navy2)">FAQ 為替-12</a></td></tr>
+            <tr><td><span class="lv m">中</span></td><td class="nw">12/1〜12/26</td><td>冬のボーナス定期預金キャンペーン（店頭・IB）</td><td class="hide-m nw"><a href="#" style="color:var(--navy2)">キャンペーン概要</a></td></tr>
+            <tr><td><span class="lv m">中</span></td><td class="nw">12/15〜</td><td>相続手続の必要書類変更（事務取扱要領 改定）</td><td class="hide-m nw"><a href="#" style="color:var(--navy2)">通達 第2026-121号</a></td></tr>
+            <tr><td><span class="lv l">小</span></td><td class="nw">12/29〜1/4</td><td>年末年始休業・コールセンター短縮受付</td><td class="hide-m nw"><a href="#" style="color:var(--navy2)">受付時間表</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2><svg class="i"><use href="#i-cal"/></svg>本日のシフト</h2>
+        <div class="tabs" id="tabs"><button class="on" data-s="0">早番</button><button data-s="1">中番</button><button data-s="2">遅番</button></div>
+        <a class="more" href="#">シフト表</a></div>
+      <div class="pb">
+        <ul class="shift" id="shift"></ul>
+        <div class="seat">
+          <span>ログイン中<b>38</b></span><span>通話中<b>31</b></span><span>後処理<b>5</b></span><span>離席<b>2</b></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VOC / 部内お知らせ / 品質・研修 -->
+  <div class="row three">
+    <section class="panel gold">
+      <div class="ph"><h2><svg class="i"><use href="#i-chart"/></svg>お客さまの声（今月）</h2><a class="more" href="#">VOC分析</a></div>
+      <div class="pb">
+        <ul class="bars">
+          <li><span>IB・アプリ</span><span class="b"><i style="width:100%"></i></span><span class="c">142</span></li>
+          <li><span>待ち時間</span><span class="b"><i style="width:61%"></i></span><span class="c">87</span></li>
+          <li><span>手続・書類</span><span class="b"><i style="width:48%"></i></span><span class="c">68</span></li>
+          <li><span>手数料</span><span class="b"><i style="width:30%"></i></span><span class="c">43</span></li>
+          <li><span>応対態度</span><span class="b"><i style="width:11%"></i></span><span class="c">16</span></li>
+        </ul>
+        <div class="kaizen">
+          <b>改善につながった声</b>
+          「アプリの振込上限の変更方法がわからない」→ 12月アプリ更新で設定画面に案内を追加（システム部と連携）
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2><svg class="i"><use href="#i-book"/></svg>部内お知らせ</h2><a class="more" href="#">一覧へ</a></div>
+      <div class="pb">
+        <ul class="news">
+          <li><time>2026/12/02</time><a href="#">トークスクリプト IB-07（計画停止案内）を新設<span class="new">NEW</span></a></li>
+          <li><time>2026/12/01</time><a href="#">12月の応対品質重点テーマ「結論から先に伝える」<span class="new">NEW</span></a></li>
+          <li><time>2026/11/28</time><a href="#">特殊詐欺の新しい手口（還付金を装う SMS）について</a></li>
+          <li><time>2026/11/26</time><a href="#">年末年始シフト希望の提出期限は 12/5 です</a></li>
+          <li><time>2026/11/20</time><a href="#">FAQ「相続-03」を改定しました</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2><svg class="i"><use href="#i-learn"/></svg>品質・研修</h2><a class="more" href="#">自分の評価</a></div>
+      <div class="pb">
+        <div class="tr"><span>11月 応対品質モニタリング結果</span><span class="tag info">公開中</span></div>
+        <div class="tr"><span>新人OJT（第3期）カリキュラム</span><span class="tag info">12/8開始</span></div>
+        <div class="tr"><span>苦情応対ロールプレイ研修</span><span class="tag req">要申込</span></div>
+        <div class="tr"><span>高齢のお客さまへの応対ガイド</span><span class="tag ok">受講済</span></div>
+        <div class="tr" style="border:0"><span>好事例：お客さまから感謝の声（11月）</span><a href="#" style="color:var(--navy2);font-size:12px">読む</a></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 業務システム / 応対マニュアル / 連絡先 -->
+  <div class="row three">
+    <section class="panel">
+      <div class="ph"><h2><svg class="i"><use href="#i-term"/></svg>業務システム</h2></div>
+      <div class="pb">
+        <div class="sys">
+          <a href="#"><svg class="i"><use href="#i-user"/></svg>顧客管理（CRM）</a>
+          <a href="#"><svg class="i"><use href="#i-rec"/></svg>通話録音検索</a>
+          <a href="#"><svg class="i"><use href="#i-doc"/></svg>応対記録・苦情登録</a>
+          <a href="#"><svg class="i"><use href="#i-chart"/></svg>リアルタイム状況</a>
+          <a href="#"><svg class="i"><use href="#i-term"/></svg>勘定系照会</a>
+          <a href="#"><svg class="i"><use href="#i-cal"/></svg>シフト管理</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2><svg class="i"><use href="#i-doc"/></svg>応対マニュアル（よく使う）</h2></div>
+      <div class="pb">
+        <ul class="links">
+          <li><a href="#">電話での本人確認手順<small>必須</small></a></li>
+          <li><a href="#">カード・通帳 紛失・盗難受付<small>即時</small></a></li>
+          <li><a href="#">特殊詐欺が疑われる場合の対応<small>即時</small></a></li>
+          <li><a href="#">高齢のお客さま・ご家族からの問い合わせ<small>預金</small></a></li>
+          <li><a href="#">相続のご連絡を受けたとき<small>相続</small></a></li>
+          <li><a href="#">苦情の受付・記録の書き方<small>共通</small></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2><svg class="i"><use href="#i-people"/></svg>部内・関係部署の連絡先</h2><a class="more" href="#">メンバー</a></div>
+      <div class="pb">
+        <ul class="links">
+          <li><a href="#">SV席（当番）<small>内線 6100</small></a></li>
+          <li><a href="#">不正対策ホットライン<small>内線 6110</small></a></li>
+          <li><a href="#">お客さま相談室<small>内線 6200</small></a></li>
+          <li><a href="#">事務統括部（事務照会）<small>内線 3100</small></a></li>
+          <li><a href="#">システム部（障害連絡）<small>内線 4999</small></a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>カスタマーサポート部　サイト管理：部内企画グループ</span>
+    <span class="sp"></span>
+    <a href="index.html">行内ポータルへ戻る</a><a href="#">掲載依頼</a><a href="#">FAQ改善の提案</a>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const now=new Date();
+$("#asof").textContent=now.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"})+" "+now.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"})+" 時点（コールセンターシステムより 10分ごと更新）";
+
+// ナレッジ
+const faqs=[
+  {c:"IB・アプリ",q:"インターネットバンキングにログインできない",m:"スクリプト IB-01｜パスワードロック解除の案内",u:false},
+  {c:"IB・アプリ",q:"12/6 未明にIBが使えない（計画停止）",m:"スクリプト IB-07｜代替手段（ATM・窓口）の案内",u:true},
+  {c:"カード",q:"キャッシュカードを紛失した・盗まれた",m:"マニュアル カード-02｜即時利用停止 → 再発行手続",u:false},
+  {c:"カード",q:"暗証番号を忘れた",m:"FAQ カード-05｜電話では回答不可、来店手続の案内",u:false},
+  {c:"預金",q:"住所・電話番号を変更したい",m:"FAQ 預金-08｜IB・郵送・来店の手続方法",u:false},
+  {c:"相続",q:"家族が亡くなった。口座はどうなるか",m:"FAQ 相続-03｜12/15 必要書類変更に対応済",u:true},
+  {c:"ローン",q:"住宅ローンの繰上返済をしたい",m:"FAQ ローン-04｜IBでの一部繰上返済の手順",u:false},
+  {c:"詐欺・不正",q:"身に覚えのない振込・出金がある",m:"マニュアル 不正-01｜即時エスカレーション（内線6110）",u:false},
+];
+const cats=["すべて",...new Set(faqs.map(f=>f.c))];
+let cat="すべて";
+function renderFaq(){
+  const v=$("#kq").value.trim().toLowerCase();
+  $("#cats").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+  const list=faqs.filter(f=>(cat==="すべて"||f.c===cat)&&(!v||(f.q+f.m).toLowerCase().includes(v)));
+  $("#faq").innerHTML=list.map(f=>`<li><a class="q" href="#">${f.q}${f.u?'<span class="upd">更新</span>':""}</a><span class="cat">${f.c}</span><span class="m">${f.m}</span></li>`).join("")
+    || `<li class="empty">該当するナレッジがありません。SVに相談し、解決後は「FAQ改善の提案」から登録してください。</li>`;
+}
+$("#cats").addEventListener("click",e=>{if(e.target.dataset.c){cat=e.target.dataset.c;renderFaq();}});
+$("#kq").addEventListener("input",renderFaq);
+renderFaq();
+
+// シフト
+const shifts=[
+  [["8:30","SV 佐藤 健",1],["8:30","第一G 12名",0],["8:30","第二G 10名",0]],
+  [["11:00","SV 高橋 美咲",1],["11:00","第一G 8名",0],["11:00","第三G 9名",0]],
+  [["13:00","SV 伊藤 翔",1],["13:00","第二G 7名",0],["13:00","第三G 6名",0]],
+];
+function renderShift(i){
+  $("#shift").innerHTML=shifts[i].map(([t,w,sv])=>`<li><span class="tm">${t}〜</span><span class="who">${w}</span>${sv?'<span class="sv">当番SV</span>':"<span></span>"}</li>`).join("");
+}
+$("#tabs").addEventListener("click",e=>{if(e.target.dataset.s==null)return;
+  [...$("#tabs").children].forEach(b=>b.classList.toggle("on",b===e.target));renderShift(+e.target.dataset.s);});
+renderShift(0);
+</script>
+</body>
+</html>
