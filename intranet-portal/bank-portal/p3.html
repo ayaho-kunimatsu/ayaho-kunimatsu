@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ホーム（パターン3：検索・タスク起点型） - 行内ポータル</title>
+<link rel="stylesheet" href="assets/portal.css">
+<style>:root{--tp:#0e4f5c;--td:#08333c;--tl:#dbe9ec;--tlr:#f2f7f8}</style><script>localStorage.setItem('bp-pattern','3')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c3 0 5 2 5 5"/></symbol>
+  <symbol id="term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="yen" viewBox="0 0 24 24"><path d="M6 4l6 8 6-8M12 12v8M8 13h8M8 16h8"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+  <symbol id="learn" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="news" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M7 8h10M7 12h10M7 16h6"/></symbol>
+  <symbol id="task" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M5 3h12v18H5zM9 3v18"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16z"/></symbol>
+  <symbol id="building" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 7h8v14M7 8h2M7 12h2M7 16h2M15 11h2M15 15h2M2 21h20"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+  <symbol id="cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12"/><circle cx="12" cy="12" r="3"/><path d="M6 9v6M18 9v6"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></symbol>
+  <symbol id="like" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1 3 3v3h5a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 2H7"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></symbol>
+  <symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3v-8h18v8h-3M6 14h12v7H6z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="megaphone" viewBox="0 0 24 24"><path d="M3 10v4h4l8 5V5L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+  <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></symbol>
+  <symbol id="gavel" viewBox="0 0 24 24"><path d="M14 4l6 6M11 7l6 6M8 10l4-4 6 6-4 4zM3 21l8-8"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+</svg>
+
+<div class="mocknote">モック（SharePoint 標準機能で作れる見た目）・表示内容はすべて架空のサンプルです。右下のボタンで各ブロックの Web パーツ名を表示できます。</div>
+<div class="suite">
+  <div class="waffle"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></div>
+  <span class="app">SharePoint</span>
+  <form class="srch" action="pages/search.html"><svg class="f"><use href="#search"/></svg><input name="q" placeholder="行内ポータル を検索" style="border:0;outline:none;background:none;flex:1;font:inherit"></form>
+  <span class="ic"><svg class="f"><use href="#gear"/></svg></span><span class="ic"><svg class="f"><use href="#help"/></svg></span><span class="avatar">山田</span>
+</div>
+<nav class="hubnav" data-wp="ハブ ナビゲーション（メガ メニュー）">
+  <span class="hn">行内ポータル</span>
+  <div class="it on"><a id="homeLink" href="p3.html">ホーム</a></div>
+  <div class="it"><a href="pages/kitei.html">規程・事務手続<svg class="f chev"><use href="#chev"/></svg></a>
+    <div class="mega">
+      <div><h4>規程・要領</h4><a href="pages/kitei.html">規程集（すべて）</a><a href="pages/doc-k01.html">就業規則</a><a href="pages/doc-k02.html">職務権限規程</a><a href="pages/doc-k04.html">情報セキュリティ規程</a></div>
+      <div><h4>事務手続</h4><a href="pages/jimu-souzoku.html">相続発生時の初動対応</a><a href="pages/jimu-honnin.html">口座開設時の本人確認手続</a><a href="pages/jimu-koureisha.html">高齢のお客さまとの取引時の留意事項</a><a href="pages/jimu-furikome.html">振込詐欺が疑われる場合の対応</a><a href="pages/jimu.html">事務手続の一覧</a></div>
+      <div><h4>通達・様式</h4><a href="pages/tsutatsu.html">通達一覧</a><a href="pages/yoshiki.html">様式・帳票</a></div>
+      <div><h4>ヘルプ</h4><a href="pages/faq.html">よくある質問</a><a href="pages/system-status.html">システム稼働状況</a></div>
+    </div>
+  </div>
+  <div class="it"><a href="pages/dept-07.html">本部各部<svg class="f chev"><use href="#chev"/></svg></a>
+    <div class="mega">
+      <div><h4>管理部門</h4><a href="pages/dept-01.html">経営企画部</a><a href="pages/dept-02.html">人事部</a><a href="pages/dept-03.html">総務部</a><a href="pages/dept-04.html">リスク統括部</a></div>
+      <div><h4>営業・審査</h4><a href="pages/dept-05.html">営業統括部</a><a href="pages/dept-06.html">融資審査部</a></div>
+      <div><h4>事務・統制</h4><a href="pages/dept-07.html">事務統括部</a><a href="pages/dept-08.html">コンプライアンス統括部</a><a href="pages/dept-09.html">監査部</a></div>
+      <div><h4>システム</h4><a href="pages/dept-10.html">システム部</a></div>
+    </div>
+  </div>
+  <div class="it"><a href="pages/branches.html">営業店</a></div>
+  <div class="it"><a href="pages/compliance.html">コンプライアンス</a></div>
+  <div class="it"><a href="pages/training.html">研修・資格</a></div>
+  <div class="it"><a href="pages/benefits.html">福利厚生</a></div>
+  <div class="it"><a href="pages/people.html">行員を探す</a></div>
+</nav>
+<header class="sitehead" data-wp="サイト ヘッダー（標準）＋秘密度ラベル">
+  <div class="logo" style="background:var(--tp);font-family:'Yu Mincho','Hiragino Mincho ProN',serif">静</div>
+  <div><h1>行内ポータル</h1><div class="meta"><span class="label">行内限り</span><span>静岡銀行</span></div></div>
+  <div class="right"><a class="cmd" href="#"><svg class="f"><use href="#star"/></svg>フォロー中</a><a class="cmd" href="#"><svg class="f"><use href="#share"/></svg>共有</a></div>
+</header>
+
+<section class="sec strong"><div class="canvas c1"><div class="col"><div class="wp" data-wp="テキスト（セクション背景：強調）" ><div class="txt" style="color:#fff"><h3 style="font-size:24px">何をお探しですか？</h3><p style="margin:0">画面上部の検索ボックスから、規程・通達・様式・行員を横断して検索できます。よく使う言葉は「ブックマーク」として登録され、正しいページが一番上に表示されます。</p></div></div></div></div></section><section class="sec "><div class="canvas c1"><div class="col"><div class="wp" data-wp="クイック リンク（ボタン）→ 検索結果ページへのリンク" ><div class="wph"><h2>よく検索されている言葉</h2></div><div class="ql-btn" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"><a href="pages/search.html?q=相続"><svg class="f"><use href="#search"/></svg>「相続」で検索</a><a href="pages/search.html?q=本人確認"><svg class="f"><use href="#search"/></svg>「本人確認」で検索</a><a href="pages/search.html?q=経費"><svg class="f"><use href="#search"/></svg>「経費」で検索</a><a href="pages/search.html?q=パスワード"><svg class="f"><use href="#search"/></svg>「パスワード」で検索</a><a href="pages/search.html?q=詐欺"><svg class="f"><use href="#search"/></svg>「詐欺」で検索</a><a href="pages/search.html?q=休暇"><svg class="f"><use href="#search"/></svg>「休暇」で検索</a></div></div></div></div></section><section class="sec "><div class="canvas c11"><div class="col"><div class="wp" data-wp="テキスト＋クイック リンク（ボタン）" ><div class="wph"><h2>お客さま対応</h2></div><div class="ql-btn" style="grid-template-columns:1fr 1fr"><a href="pages/jimu-souzoku.html"><svg class="f"><use href="#doc"/></svg>相続の手続をしたい</a><a href="pages/jimu-honnin.html"><svg class="f"><use href="#user"/></svg>口座開設の本人確認</a><a href="pages/jimu-furikome.html"><svg class="f"><use href="#alert"/></svg>詐欺が疑われる</a><a href="pages/jimu-koureisha.html"><svg class="f"><use href="#heart"/></svg>高齢のお客さま対応</a></div></div></div><div class="col"><div class="wp" data-wp="テキスト＋クイック リンク（ボタン）" ><div class="wph"><h2>自分のこと（人事・労務）</h2></div><div class="ql-btn" style="grid-template-columns:1fr 1fr"><a href="pages/sys-4.html"><svg class="f"><use href="#cal"/></svg>休暇を申請したい</a><a href="pages/sys-5.html"><svg class="f"><use href="#yen"/></svg>経費を精算したい</a><a href="pages/training.html"><svg class="f"><use href="#learn"/></svg>必須研修を受けたい</a><a href="pages/faq.html"><svg class="f"><use href="#home"/></svg>住所が変わった</a></div></div></div></div></section><section class="sec "><div class="canvas c11"><div class="col"><div class="wp" data-wp="テキスト＋クイック リンク（ボタン）" ><div class="wph"><h2>IT・端末</h2></div><div class="ql-btn" style="grid-template-columns:1fr 1fr"><a href="pages/sys-8.html"><svg class="f"><use href="#lock"/></svg>パスワードを忘れた</a><a href="pages/sys-8.html"><svg class="f"><use href="#term"/></svg>端末が動かない</a><a href="pages/faq.html"><svg class="f"><use href="#globe"/></svg>在宅で接続したい</a><a href="pages/news-4.html"><svg class="f"><use href="#shield"/></svg>不審メールを受けた</a></div></div></div><div class="col"><div class="wp" data-wp="テキスト＋クイック リンク（ボタン）" ><div class="wph"><h2>申請・報告</h2></div><div class="ql-btn" style="grid-template-columns:1fr 1fr"><a href="pages/sys-3.html"><svg class="f"><use href="#doc"/></svg>稟議を起案したい</a><a href="pages/jimu-jimumisu.html"><svg class="f"><use href="#alert"/></svg>事務ミスを報告したい</a><a href="pages/yoshiki.html"><svg class="f"><use href="#folder"/></svg>様式を探したい</a><a href="pages/doc-y-03sm.html"><svg class="f"><use href="#building"/></svg>備品を購入したい</a></div></div></div></div></section><section class="sec "><div class="canvas c2"><div class="col"><div class="wp" data-wp="折りたたみ可能なセクション＋テキスト" ><div class="wph"><h2>よくある質問</h2><a class="all" href="pages/faq.html">すべて表示</a></div><details class="cs"><summary>IT・端末</summary><div class="in"><dl class="qa"><dt>パスワードを忘れた</dt><dd>IT ヘルプデスク（内線 4100）に連絡してください。本人確認後に仮パスワードを発行します。</dd><dt>端末が起動しない</dt><dd>電源ケーブルを確認のうえ、IT ヘルプデスクへ連絡してください。代替端末を手配します。</dd><dt>在宅勤務で行内システムに接続したい</dt><dd>リモート接続の利用申請（シ-01）を所属長経由で提出してください。</dd></dl></div></details><details class="cs"><summary>人事・労務</summary><div class="in"><dl class="qa"><dt>有給休暇は半日単位で取れますか</dt><dd>取得できます。勤怠管理システムから申請してください。</dd><dt>連続休暇はいつまでに取得すればよいですか</dt><dd>年度内に5営業日連続で取得してください。計画表は所属長に提出します。</dd><dt>住所が変わった</dt><dd>人事給与システムで変更を申請してください。通勤手当の変更も同時に行います。</dd></dl></div></details><details class="cs"><summary>事務・手続</summary><div class="in"><dl class="qa"><dt>相続の必要書類が変わったと聞いた</dt><dd>12/15 施行の改定で、法定相続情報一覧図の写しによる代替が可能になりました。事務手続ページを確認してください。</dd><dt>事務ミスをしてしまった</dt><dd>直ちに役席者へ報告し、当日中に事務ミス報告書（共-01）を提出してください。</dd></dl></div></details><details class="cs"><summary>総務・施設</summary><div class="in"><dl class="qa"><dt>会議室を予約したい</dt><dd>Outlook の予定表で会議室を追加して予約してください。</dd><dt>備品を購入したい</dt><dd>備品購入申請書（総-03）を総務部へ提出してください。</dd></dl></div></details></div></div><div class="col"><div class="wp" data-wp="最近のドキュメント（個人ごとに表示）" ><div class="wph"><h2>最近使ったファイル</h2></div><div class="hc"><a href="pages/doc-k10.html"><span class="fi pdf">PDF</span><span><span class="t">相続事務取扱要領（第9版）</span><small>昨日 開いたファイル</small></span></a><a href="pages/doc-y-01ky.html"><span class="fi doc">W</span><span><span class="t">事務ミス報告書（共-01）</span><small>12/3 開いたファイル</small></span></a><a href="pages/doc-k11.html"><span class="fi pdf">PDF</span><span><span class="t">AML/CFT 対応マニュアル</span><small>12/1 開いたファイル</small></span></a></div></div><div class="wp" data-wp="Viva Connections ダッシュボード" ><div class="wph"><h2>わたしのタスク</h2></div><div class="dash"><div class="card"><div class="ch"><span class="ci" style="background:#0f6cbd"><svg class="f"><use href="#check"/></svg></span>承認</div><div class="cb"><div class="big">2</div><div class="cs">件の承認待ち</div></div><a class="cbtn" href="pages/sys-3.html">表示</a></div><div class="card"><div class="ch"><span class="ci" style="background:#038387"><svg class="f"><use href="#learn"/></svg></span>必須研修</div><div class="cb"><div class="big">1</div><div class="cs">件 未受講</div></div><a class="cbtn sec" href="pages/training.html">受講</a></div></div></div></div></div></section><section class="sec "><div class="canvas c2"><div class="col"><div class="wp" data-wp="ニュース（リスト・コンパクト／ハブ内の全サイト）" ><div class="wph"><h2>お知らせ</h2><a class="all" href="pages/news.html">すべて表示</a></div><div class="news"><a href="pages/news-1.html"><div class="th" style="background:#13315c"><svg class="f"><use href="#megaphone"/></svg></div><div><h3>頭取メッセージ：2026年度下期の重点施策について</h3><p>下期は「お客さま本位の徹底」と「業務のデジタル化」を重点施策として取り組みます。</p><div class="by">経営企画部 · 2026年12月4日</div></div></a><a href="pages/news-2.html"><div class="th" style="background:#0e5a6b"><svg class="f"><use href="#people"/></svg></div><div><h3>2027年度 人事異動の内示日程について</h3><p>2027年度の定期人事異動の内示は1月下旬を予定しています。</p><div class="by">人事部 · 2026年12月2日</div></div></a><a href="pages/news-3.html"><div class="th" style="background:#3d5a3a"><svg class="f"><use href="#cal"/></svg></div><div><h3>年末年始の営業店休業日および本部対応体制について</h3><p>12月31日〜1月3日は休業。緊急時の連絡体制を掲載しています。</p><div class="by">総務部 · 2026年12月1日</div></div></a></div></div></div><div class="col"><div class="wp" data-wp="リスト（システム稼働状況）＋列の書式" ><div class="wph"><h2>システム稼働状況</h2><a class="all" href="pages/system-status.html">すべて表示</a></div><table class="grid"><thead><tr><th>システム名</th><th>状態</th></tr></thead><tbody><tr><td>勘定系</td><td><span class="dot" style="--c:#107c10">正常</span></td></tr><tr><td>情報系</td><td><span class="dot" style="--c:#107c10">正常</span></td></tr><tr><td>融資支援システム</td><td><span class="dot" style="--c:#107c10">正常</span></td></tr><tr><td>インターネットバンキング</td><td><span class="dot" style="--c:#c19c00">計画停止</span></td></tr></tbody></table></div></div></div></section>
+<footer data-wp="サイト フッター">
+  <span class="fl"><i style="background:var(--tp)">静</i>静岡銀行 行内ポータル</span>
+  <a href="pages/faq.html">よくある質問</a><a href="pages/system-status.html">システム稼働状況</a><a href="pages/dept-01.html">掲載依頼（経営企画部）</a>
+</footer>
+<button class="toggle" id="tg">Web パーツ名を表示</button>
+<script>document.getElementById("tg").onclick=function(e){var on=document.body.classList.toggle("anno");e.target.textContent=on?"Web パーツ名を隠す":"Web パーツ名を表示";};</script>
+
+</body>
+</html>

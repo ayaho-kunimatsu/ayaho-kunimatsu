@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行内ポータル SharePoint モック（5 パターン）</title>
+<style>
+body{margin:0;font-family:"Segoe UI","Yu Gothic UI","Hiragino Sans","Meiryo",sans-serif;color:#323130;background:#faf9f8}
+.w{max-width:1180px;margin:0 auto;padding:32px 24px 60px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:36px 0 12px}
+p.lead{color:#605e5c;margin:0 0 8px;line-height:1.7}
+.note{background:#fff4ce;border:1px solid #f1dfa0;padding:10px 14px;font-size:13px;border-radius:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #edebe9;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.card:hover{box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.card .bar{height:8px}
+.card .bd{padding:16px 18px;flex:1}
+.card h3{margin:0 0 4px;font-size:18px}.card small{color:#605e5c}
+.card ul{margin:10px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:#484644}
+.card .go{padding:10px 18px;border-top:1px solid #edebe9;font-weight:600;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+th,td{border:1px solid #edebe9;padding:8px 10px;text-align:left;vertical-align:top}th{background:#f3f2f1}
+.links a{display:inline-block;margin:0 14px 8px 0;color:#0f6cbd}
+</style>
+</head>
+<body><div class="w">
+<h1>行内ポータル SharePoint モック ― 5 パターン</h1>
+<p class="lead">すべて SharePoint Online（モダン ページ）の標準 Web パーツで組める見た目に限定しています。各ページ右下の「Web パーツ名を表示」で、どの部品で作るかが表示されます。</p>
+<p class="note">銀行名以外の内容（通達・規程・人名・店舗・電話番号など）はすべて架空のサンプルです。ロゴは実物を使わず文字で代用しています。</p>
+
+<h2>ホームのパターン</h2>
+<div class="cards">
+<a class="card" href="p1.html"><div class="bar" style="background:#13315c"></div><div class="bd"><h3>1. ホーム サイト標準型</h3><small>Microsoft「Look Book」の組織ホームに近い王道構成</small><ul><li>ヒーロー（タイル）で頭取メッセージ・重点施策</li><li>トップ ストーリー＋Viva Connections ダッシュボード</li><li>行事予定・重要通達・本部各部サイト・稼働状況</li></ul></div><div class="go">開く ›</div></a>
+<a class="card" href="p2.html"><div class="bar" style="background:#1e3a5f"></div><div class="bd"><h3>2. 通達・業務起点型（前回の改良版）</h3><small>前回モックを SharePoint で作れる形に作り直したもの</small><ul><li>情報管理区分の帯（セクション背景：強調）</li><li>通達ライブラリ＋「確認しました」ボタン（Power Automate）</li><li>コンプライアンス・事務手続・問い合わせ先・緊急時対応</li></ul></div><div class="go">開く ›</div></a>
+<a class="card" href="p3.html"><div class="bar" style="background:#0e4f5c"></div><div class="bd"><h3>3. 検索・タスク起点型</h3><small>「〇〇したい」から探す。迷わせないポータル</small><ul><li>よく検索される言葉 → 検索結果ページへ直接リンク</li><li>目的別ボタン（お客さま対応／人事／IT／申請）</li><li>FAQ（折りたたみセクション）・最近使ったファイル</li></ul></div><div class="go">開く ›</div></a>
+<a class="card" href="p4.html"><div class="bar" style="background:#2b4a3c"></div><div class="bd"><h3>4. 営業店ネットワーク型</h3><small>営業店の行員が朝いちばんに開く画面</small><ul><li>本日の事務連絡（営業店あて・対象ユーザー設定）</li><li>カウントダウン（年末最終営業日）・窓口事務タイル</li><li>地区別のお知らせ・本部窓口担当・防犯／BCP</li></ul></div><div class="go">開く ›</div></a>
+<a class="card" href="p5.html"><div class="bar" style="background:#4a2433"></div><div class="bd"><h3>5. 規程・ナレッジ重視型</h3><small>「常に最新版をここで見る」文書中心のポータル</small><ul><li>カテゴリ タイル・最近改定された規程</li><li>改定施行カウントダウン・規程集ライブラリ</li><li>よく見られている文書（閲覧数順）・FAQ・問い合わせ先</li></ul></div><div class="go">開く ›</div></a>
+</div>
+
+<h2>クリック先（全パターン共通）</h2>
+<div class="links">
+<a href="pages/tsutatsu.html">通達一覧（フィルター付き）</a><a href="pages/tsutatsu-121.html">通達の詳細</a><a href="pages/kitei.html">規程集</a><a href="pages/yoshiki.html">様式・帳票</a><a href="pages/doc-k10.html">文書ビューアー</a>
+<a href="pages/jimu.html">事務手続</a><a href="pages/jimu-souzoku.html">事務手続の詳細（相続）</a><a href="pages/news.html">お知らせ一覧</a><a href="pages/news-1.html">ニュース記事</a><a href="pages/events.html">行事予定</a>
+<a href="pages/search.html?q=相続">検索結果（相続）</a><a href="pages/people.html">行員を探す</a><a href="pages/dept-07.html">部署サイト（事務統括部）</a><a href="pages/branches.html">営業店一覧</a>
+<a href="pages/compliance.html">コンプライアンス</a><a href="pages/training.html">研修・資格</a><a href="pages/benefits.html">福利厚生</a><a href="pages/faq.html">よくある質問</a><a href="pages/system-status.html">システム稼働状況</a>
+</div>
+
+<h2>パターンの比較</h2>
+<table>
+<tr><th></th><th>1 標準型</th><th>2 通達起点</th><th>3 検索起点</th><th>4 営業店</th><th>5 規程重視</th></tr>
+<tr><th>主な利用者</th><td>全行員</td><td>全行員（役席者）</td><td>全行員（新任・異動者）</td><td>営業店</td><td>事務担当・本部</td></tr>
+<tr><th>トップに来るもの</th><td>経営メッセージ</td><td>未確認の通達</td><td>検索・目的別リンク</td><td>本日の事務連絡</td><td>規程・改定情報</td></tr>
+<tr><th>作る手間</th><td>中</td><td>中（フロー 1 本）</td><td>中（検索設定）</td><td>中（対象ユーザー設定）</td><td>小〜中（メタデータ設計）</td></tr>
+<tr><th>運用で効く点</th><td>ニュースの定期投稿</td><td>通達の掲載ルール</td><td>ブックマーク登録の継続</td><td>地区グループの整備</td><td>版管理・所管部署の更新</td></tr>
+</table>
+<p class="lead" style="margin-top:16px">作り方（Web パーツと設定）は <b>README.md</b> にまとめています。</p>
+</div></body></html>
